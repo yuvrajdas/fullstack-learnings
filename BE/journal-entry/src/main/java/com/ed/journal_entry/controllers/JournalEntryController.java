@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.ed.journal_entry.entity.JournalEntity;
+import com.ed.journal_entry.entity.UserEntity;
 import com.ed.journal_entry.services.JournalEntryService;
+import com.ed.journal_entry.services.UserService;
 
 @RestController 
 @RequestMapping("/journal")
@@ -23,21 +25,25 @@ public class JournalEntryController {
     @Autowired
     private JournalEntryService jes;
 
+    @Autowired
+    private UserService userService;
+
     
-    @GetMapping
-    public ResponseEntity<List<JournalEntity>> getEntries(){
+    @GetMapping("{userName}")
+    public ResponseEntity<List<JournalEntity>> getEntries(@PathVariable String userName){
         try{
-            List<JournalEntity> je =  jes.getAllEntries();
+            UserEntity user = userService.getUserByName(userName);
+            List<JournalEntity> je = user.getJournalEntries();
             return new ResponseEntity<>( je, HttpStatus.OK);
         }catch(Exception e){
             return  new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
     }
 
-    @PostMapping
-    public ResponseEntity<JournalEntity> addEntry(@RequestBody JournalEntity je){
-        try{
-            JournalEntity jeRes = jes.addEntry(je);
+    @PostMapping("{userName}")
+    public ResponseEntity<JournalEntity> addEntry(@RequestBody JournalEntity je, @PathVariable String userName){
+        try{ 
+            JournalEntity jeRes = jes.addEntry(je, userName);
             return  new ResponseEntity<>(jeRes, HttpStatus.CREATED);
         }catch(Exception e){
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
@@ -54,20 +60,20 @@ public class JournalEntryController {
         }
     }
 
-    @DeleteMapping("id/{eId}")
-    public ResponseEntity<JournalEntity> deleteEntryById(@PathVariable ObjectId eId){
+    @DeleteMapping("{userName}/{eId}")
+    public ResponseEntity<JournalEntity> deleteEntryById(@PathVariable String userName, @PathVariable ObjectId eId){
          try{
-            JournalEntity jer = jes.deleteEntry(eId);
+            JournalEntity jer = jes.deleteEntry(eId, userName);
             return  new ResponseEntity<>(jer, HttpStatus.OK);
         }catch(Exception e){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
 
-    @PutMapping("id/{eId}")
-    public ResponseEntity<JournalEntity> updateEntryById(@RequestBody JournalEntity je, @PathVariable ObjectId eId){
+    @PutMapping("{userName}/{eId}")
+    public ResponseEntity<JournalEntity> updateEntryById(@RequestBody JournalEntity je, @PathVariable ObjectId eId, @PathVariable String userName){
         try{
-            JournalEntity jer = jes.updateEntry(je, eId);
+            JournalEntity jer = jes.updateEntry(je, eId, userName);
             return  new ResponseEntity<>(jer, HttpStatus.OK);
         }catch(Exception e){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
