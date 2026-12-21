@@ -19,11 +19,10 @@ public class UserController {
     @Autowired 
     private UserService userService;
 
-
-   
-
-    @GetMapping("{userName}")
-    public UserEntity findUserById(@PathVariable String userName){
+    @GetMapping
+    public UserEntity findUserByUserName(){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String userName = auth.getName();
         return userService.getUserByName(userName);
     }
 

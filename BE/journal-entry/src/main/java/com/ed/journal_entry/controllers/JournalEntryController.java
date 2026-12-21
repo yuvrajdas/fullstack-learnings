@@ -1,10 +1,13 @@
 package com.ed.journal_entry.controllers;
 
 import java.util.*;
+import java.util.stream.Collectors;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,9 +32,11 @@ public class JournalEntryController {
     private UserService userService;
 
     
-    @GetMapping("{userName}")
-    public ResponseEntity<List<JournalEntity>> getEntries(@PathVariable String userName){
+    @GetMapping
+    public ResponseEntity<List<JournalEntity>> getEntries(){
         try{
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            String userName = auth.getName();
             UserEntity user = userService.getUserByName(userName);
             List<JournalEntity> je = user.getJournalEntries();
             return new ResponseEntity<>( je, HttpStatus.OK);
@@ -40,9 +45,11 @@ public class JournalEntryController {
         }
     }
 
-    @PostMapping("{userName}")
-    public ResponseEntity<JournalEntity> addEntry(@RequestBody JournalEntity je, @PathVariable String userName){
+    @PostMapping
+    public ResponseEntity<JournalEntity> addEntry(@RequestBody JournalEntity je){
         try{ 
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            String userName = auth.getName();
             JournalEntity jeRes = jes.addEntry(je, userName);
             return  new ResponseEntity<>(jeRes, HttpStatus.CREATED);
         }catch(Exception e){
@@ -50,19 +57,33 @@ public class JournalEntryController {
         }
     }
 
-    @GetMapping("id/{eId}")
+    @GetMapping("{eId}")
     public ResponseEntity<JournalEntity> getEntryById(@PathVariable ObjectId eId){
         try{
-            JournalEntity jer = jes.getJournalEntryById(eId);
-            return  new ResponseEntity<>(jer, HttpStatus.OK);
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            String userName = auth.getName();
+
+            UserEntity user = userService.getUserByName(userName);
+            List<JournalEntity> jeList = user.getJournalEntries();
+            
+            List<JournalEntity> filteredList = jeList.stream().filter(x->x.getId().equals(eId)).collect(Collectors.toList());
+            if(!filteredList.isEmpty()){
+                JournalEntity jer = jes.getJournalEntryById(eId);
+                return  new ResponseEntity<>(jer, HttpStatus.OK);
+            }else{
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+
         }catch(Exception e){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
     }
 
-    @DeleteMapping("{userName}/{eId}")
-    public ResponseEntity<JournalEntity> deleteEntryById(@PathVariable String userName, @PathVariable ObjectId eId){
+    @DeleteMapping("{eId}")
+    public ResponseEntity<JournalEntity> deleteEntryById( @PathVariable ObjectId eId){
          try{
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            String userName = auth.getName();
             JournalEntity jer = jes.deleteEntry(eId, userName);
             return  new ResponseEntity<>(jer, HttpStatus.OK);
         }catch(Exception e){
@@ -70,9 +91,11 @@ public class JournalEntryController {
         }
     }
 
-    @PutMapping("{userName}/{eId}")
-    public ResponseEntity<JournalEntity> updateEntryById(@RequestBody JournalEntity je, @PathVariable ObjectId eId, @PathVariable String userName){
+    @PutMapping("{eId}")
+    public ResponseEntity<JournalEntity> updateEntryById(@RequestBody JournalEntity je, @PathVariable ObjectId eId){
         try{
+            Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+            String userName = auth.getName();
             JournalEntity jer = jes.updateEntry(je, eId, userName);
             return  new ResponseEntity<>(jer, HttpStatus.OK);
         }catch(Exception e){

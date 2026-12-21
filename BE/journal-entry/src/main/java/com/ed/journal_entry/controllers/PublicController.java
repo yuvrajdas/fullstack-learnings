@@ -21,7 +21,7 @@ public class PublicController {
         return "Server is running.";
     }
 
-      @PostMapping
+    @PostMapping("/create-user")
     public UserEntity addNewUser(@RequestBody UserEntity user){
         // return userService.saveUser(user);
         return userService.saveNewUser(user);
