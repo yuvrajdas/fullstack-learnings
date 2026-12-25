@@ -27,7 +27,7 @@ public class UserController {
     }
 
     @PutMapping
-    public UserEntity addUser(@RequestBody UserEntity user){
+    public UserEntity updateUser(@RequestBody UserEntity user){
 
         Authentication a =  SecurityContextHolder.getContext().getAuthentication();
         String userName = a.getName();

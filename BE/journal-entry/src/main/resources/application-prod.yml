@@ -1,0 +1,7 @@
+spring:
+  data:
+    mongodb:
+      url: ''
+
+server:
+  port: 8081

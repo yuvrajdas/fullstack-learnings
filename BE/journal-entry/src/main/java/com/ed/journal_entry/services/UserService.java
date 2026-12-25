@@ -30,6 +30,12 @@ public class UserService {
         return userRepository.save(user);
     }
 
+    public UserEntity saveAdminUser(UserEntity user){
+        user.setPassword(bcPassword.encode(user.getPassword()));
+        user.setRoles(Arrays.asList("USER", "ADMIN"));
+        return userRepository.save(user);
+    }
+
     public UserEntity getUserByName(String userNmae){
         return userRepository.findByUserName(userNmae);
     }
