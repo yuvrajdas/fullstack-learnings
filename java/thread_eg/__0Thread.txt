@@ -1,0 +1,62 @@
+
+Thread: A thead in java is a independent path of execution within a program.
+
+Process: Independent programs that has its own memory in the system/computer.
+
+
+1. Creating a Thread 
+    a. Using Thread class 
+    b. Using Runnable interface. (Preffered, as it allows to extends another class)
+    c. Using Callable and Future. (when you want to thread return a result or thorw an exception)
+
+
+2. Thread LifyCycle : 
+    From creation to dead/destroy thread goes through the several phases that phases is know as thread lifecycle in java if we go 
+    java.lang.Thead.State --> has 6 state.
+
+    1. NEW: Thread is created (After extending thread class when we create object of the class, Thread gets created with NEW state)
+
+    2. RUNNABLE: When call the the start() thread state becomes Runnable
+
+    3. TIMED_WAITING : When running Thread pauses its execution. Eg. by calling Thread.sleep(ms), Thread.wait(), join(), when the pause duratoin over it goes back ro RUNNABLE state.
+
+    4. BLOCKED: When two thread shared the same (syncronized) task/resources and untile first thread completes its task it locks the the resource. at that time second that gets BLOCKED for access that task/resource.  
+
+    5. TERMINATED: When a Thread finished its execution.
+
+        Note : Once Thread went into dead/TERMINATED it cannot be born (start())
+
+3. Thread class Methods.
+    * 
+    * 1. Thread Lifecycle Methods
+    *      1. start() : start a new thread and internally call run()
+    *      2. sleep() : Pauses the current thread for a specified time duration.
+    *      3. join()
+    *      4. yield
+    *      5. isAlive
+    *      
+    * 2. Thread Information Methods
+    *      1. getName
+    *      2. setName
+    *      3. currentThread
+    *      4. getState
+    *      5. getPriority
+    *      6. setPriority
+    *      7. isDaemon
+    *      8. setDaemon
+    * 
+    * 3. Thread Syncronization Methods (these methods belongs to Object class)
+    *      1. wait
+    *      2. notify
+    *      3. notifyAll 
+
+
+4. Daemon Thread :
+    Daemon Thread is a background thread that provide services to users thread. JVM automatically terminate the Daemon thread when all users thread finished its execution
+
+    Notes: 
+        a. while create daemon thread must keep setDaemon befor starting the thread.
+        b. JVM does not wait for daemon thread to shutdown.
+        c. Daemon thread life-cycle depends on JVM. when JVM shutdwon daemon thread automatically terminated.
+        d. Daemon thread inherit all the property from its parent thread. 
+        e. Main thread can't be made as daemon thread.
