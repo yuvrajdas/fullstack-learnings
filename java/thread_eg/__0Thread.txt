@@ -26,4 +26,37 @@ Process: Independent programs that has its own memory in the system/computer.
 
         Note : Once Thread went into dead/TERMINATED it cannot be born (start())
 
-                      
+3. Thread class Methods.
+    * 
+    * 1. Thread Lifecycle Methods
+    *      1. start() : start a new thread and internally call run()
+    *      2. sleep() : Pauses the current thread for a specified time duration.
+    *      3. join()
+    *      4. yield
+    *      5. isAlive
+    *      
+    * 2. Thread Information Methods
+    *      1. getName
+    *      2. setName
+    *      3. currentThread
+    *      4. getState
+    *      5. getPriority
+    *      6. setPriority
+    *      7. isDaemon
+    *      8. setDaemon
+    * 
+    * 3. Thread Syncronization Methods (these methods belongs to Object class)
+    *      1. wait
+    *      2. notify
+    *      3. notifyAll 
+
+
+4. Daemon Thread :
+    Daemon Thread is a background thread that provide services to users thread. JVM automatically terminate the Daemon thread when all users thread finished its execution
+
+    Notes: 
+        a. while create daemon thread must keep setDaemon befor starting the thread.
+        b. JVM does not wait for daemon thread to shutdown.
+        c. Daemon thread life-cycle depends on JVM. when JVM shutdwon daemon thread automatically terminated.
+        d. Daemon thread inherit all the property from its parent thread. 
+        e. Main thread can't be made as daemon thread.
