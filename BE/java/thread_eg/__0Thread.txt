@@ -60,3 +60,30 @@ Process: Independent programs that has its own memory in the system/computer.
         c. Daemon thread life-cycle depends on JVM. when JVM shutdwon daemon thread automatically terminated.
         d. Daemon thread inherit all the property from its parent thread. 
         e. Main thread can't be made as daemon thread.
+
+5. Deadlock:
+    Deadlock is a situation where two or more threads are blocked forever. each other waiting for a lock held by another.
+
+
+6. Thread Priority: 
+    Java allows to set priority of the thread from (0 - 10). based on priority JVM alocates the processor and executes thread.
+    exact execution order is not guaranteed beacuse it depends on underlying OS.
+
+    MIN_PRIORITY  - 0
+    NORM_PRIORITY - 5
+    MAX_PRIORITY  - 10
+
+
+7. Executor Framwork and Thread Pool 
+    Creating a new thread (new Thread()) for every small task is expensive, it uses extra memory, takes time to start up and can crash the app if we create thousand of thread at once.
+
+    Executor Framwork and Thread pool solve this by reusing fixed set of worker thread. instead of creating new for every task.
+
+
+8. Thread Pool: Collection of pre-created, reusable worker thread waiting for the job.
+    -> You submited the task queue,
+    -> Idle thead pickup the task and start executing it.
+    -> Once the task finishes that thread doesn't die, it goes back to the pool to pick new task.
+
+9. Executor Framework: Executor framwork is a set of classes and Interface. It manages the Thread pool (creating, reusing, shutdown etc.). 
+   It separates task submission from how/when task run.
