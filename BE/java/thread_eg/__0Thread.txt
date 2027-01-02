@@ -31,8 +31,9 @@ Process: Independent programs that has its own memory in the system/computer.
     * 1. Thread Lifecycle Methods
     *      1. start() : start a new thread and internally call run()
     *      2. sleep() : Pauses the current thread for a specified time duration.
-    *      3. join()
-    *      4. yield
+    *      3. join() : Join makes the current thread wait until the specified thread completes its execution.
+    *      4. yield : It temporarily pauses the current thread execution and give change to execute another thread. 
+                      Note : It is not gauranteed that other thread will execute. It just suggestion to thread scheduler.
     *      5. isAlive
     *      
     * 2. Thread Information Methods
@@ -46,9 +47,9 @@ Process: Independent programs that has its own memory in the system/computer.
     *      8. setDaemon
     * 
     * 3. Thread Syncronization Methods (these methods belongs to Object class)
-    *      1. wait
-    *      2. notify
-    *      3. notifyAll 
+    *      1. wait :  Wait until child thread completes calculation
+    *      2. notify : notify waiting threads.
+    *      3. notifyAll : notify all the waiting threads.
 
 
 4. Daemon Thread :
@@ -87,3 +88,10 @@ Process: Independent programs that has its own memory in the system/computer.
 
 9. Executor Framework: Executor framwork is a set of classes and Interface. It manages the Thread pool (creating, reusing, shutdown etc.). 
    It separates task submission from how/when task run.
+
+10. Syncronization: Syncronization ensure that one thread can access the shared resouce at a time. It helps to prevent race condtion.
+
+    Types of Syncronization
+        -> Syncronized Method: locks the entire syncronized methods
+        -> Syncronized block:  locks the specific code block. 
+        -> Syncronized Class: locks the entire class level block using syncronized static method. 

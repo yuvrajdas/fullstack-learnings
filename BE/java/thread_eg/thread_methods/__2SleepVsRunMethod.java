@@ -20,11 +20,11 @@ public class __2SleepVsRunMethod  extends Thread {
     
     public static void main(String[] args) {
         
-        __5SleepVsRunMethod  sr = new __5SleepVsRunMethod();
+        __2SleepVsRunMethod  sr = new __2SleepVsRunMethod();
         sr.run(); // when we use run method directly it treat as normal method.
 
 
-        __5SleepVsRunMethod  sr2 = new __5SleepVsRunMethod();
+        __2SleepVsRunMethod  sr2 = new __2SleepVsRunMethod();
         sr2.start(); 
 
 

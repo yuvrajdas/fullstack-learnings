@@ -12,7 +12,7 @@ public class __5ThreadPriority extends Thread{
         
         System.out.println(Thread.currentThread().getName()+" pririty is  : "+Thread.currentThread().getPriority());
         
-        __4ThreadPriority pt = new __4ThreadPriority();
+        __5ThreadPriority pt = new __5ThreadPriority();
         pt.start();
 
     }
